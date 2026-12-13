@@ -7,7 +7,7 @@ Projeto da Fase 1 da Pós-Graduação em Data Analytics (FIAP). O objetivo é tr
 Em andamento. Entrega final prevista para 17/01/2027.
 
 - [x] Exploração inicial da base (Python)
-- [ ] Escopo do projeto (trilhas e perguntas de negócio)
+- [x] Escopo do projeto (trilhas e perguntas de negócio), em [`docs/`](docs/escopo_tech_challenge_v2_2026-11-16.pdf)
 - [ ] Consultas SQL (em andamento: logística por mês e por estado feita; faltam satisfação, crescimento e recomendações)
 - [ ] Modelo estrela e relatório no Power BI (em andamento: tipos, relações, Calendário e medidas prontos e conferidos com o SQL; faltam as páginas do relatório)
 - [ ] Apresentação executiva
@@ -15,7 +15,15 @@ Em andamento. Entrega final prevista para 17/01/2027.
 
 ## Pergunta norteadora
 
-_A definir (será preenchida ao final do escopo)._
+**O que devemos priorizar para manter o crescimento de receita da Olist, sem perder ticket médio e nota da satisfação do cliente?**
+
+Trilhas escolhidas (detalhes no PDF do escopo):
+
+1. **Crescimento e receita:** evolução mensal da receita e do ticket médio, regiões e categorias que mais crescem, concentração por categoria, região e seller.
+2. **Logística e SLA:** relação entre nota baixa e atraso, regiões com destaque nas entregas, prazo médio e % de pedidos atrasados.
+3. **Satisfação dos clientes:** o que puxa a satisfação e a insatisfação (categoria, região e prazo de entrega).
+
+Definições do escopo: receita é o valor pago pelo cliente mais o frete, apenas de pedidos entregues. Atraso é a entrega depois da data estimada.
 
 ## Dados
 
@@ -84,7 +92,7 @@ Base: pedidos entregues. Atraso = entrega ao cliente depois da data estimada.
 - Análises de prazo usam apenas pedidos entregues com data de entrega.
 - Itens sem categoria são mantidos e rotulados como "sem categoria".
 - No Power BI, a tradução das categorias está ligada a `products` por relação. As 2 categorias sem tradução, corrigidas no Python, ainda não foram corrigidas no modelo.
-- Receita = preço dos produtos + frete. Pedidos = pedidos com ao menos um item (98.666; os outros 775 de `orders` não têm item).
+- Receita = preço dos produtos + frete. Pedidos = pedidos com ao menos um item (98.666; os outros 775 de `orders` não têm item). Atenção: o escopo define receita apenas de pedidos entregues, e a medida base do Power BI ainda soma todos os pedidos com item. Falta criar a versão filtrada por pedidos entregues.
 
 ## Ferramentas
 

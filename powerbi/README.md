@@ -59,6 +59,7 @@ ADDCOLUMNS(
 
 ## Pontos de atenção
 
+- A medida `Receita` soma todos os pedidos com item. O escopo do projeto define receita apenas de pedidos entregues, então falta uma medida filtrada por `order_status = "delivered"` para as análises finais.
 - `Pedidos` conta pedidos com itens (98.666). A tabela `orders` tem 99.441; a diferença (775) são pedidos sem item.
 - A `Nota média` por categoria ou por vendedor precisa de ajuste na direção do filtro, porque o filtro de `order_items` não chega a `orders` e `reviews`.
 - Para analisar por outra data (entrega, por exemplo), usar uma cópia da Calendário ou `USERELATIONSHIP`.
