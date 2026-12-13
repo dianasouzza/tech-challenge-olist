@@ -40,7 +40,7 @@ Os CSVs **não estão neste repositório**. Para reproduzir, baixe-os no Kaggle.
 
 ## Conferência dos totais (Power BI x SQL)
 
-O notebook `notebooks/00_conferencia_totais_pbi_sql.ipynb` calcula em SQL (DuckDB) os mesmos números das medidas do Power BI, direto nos CSVs. Ele lê os arquivos de uma pasta do Google Drive (`Tech Challenge/dados`) e recria as views em uma célula de preparação. Para reproduzir, ajuste a variável `PASTA` para a pasta onde estão os seus CSVs.
+O notebook `notebooks/00_conferencia_totais_pbi_sql.ipynb` calcula em SQL (DuckDB) os mesmos números das medidas do Power BI, direto nos CSVs. Ele lê os arquivos de uma pasta do Google Drive (`Tech Challenge/dados`) e recria as views em uma célula de preparação. O notebook `03_logistica_sql.ipynb` usa a mesma célula. Para reproduzir, ajuste a variável `PASTA` para a pasta onde estão os seus CSVs.
 
 | Medida | Resultado (Power BI e SQL) |
 |---|---|
