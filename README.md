@@ -8,8 +8,8 @@ Em andamento. Entrega final prevista para 17/01/2027.
 
 - [x] Exploração inicial da base (Python)
 - [ ] Escopo do projeto (trilhas e perguntas de negócio)
-- [ ] Consultas SQL
-- [ ] Modelo estrela e relatório no Power BI
+- [ ] Consultas SQL (em andamento: logística por mês e por estado feita; faltam satisfação, crescimento e recomendações)
+- [ ] Modelo estrela e relatório no Power BI (em andamento: tipos, relações, Calendário e medidas prontos e conferidos com o SQL; faltam as páginas do relatório)
 - [ ] Apresentação executiva
 - [ ] Vídeo executivo
 
@@ -30,13 +30,32 @@ Os CSVs **não estão neste repositório**. Para reproduzir, baixe-os no Kaggle.
 3. Envie os CSVs para o painel de arquivos do Colab (ou ajuste a variável `PASTA` no início do notebook).
 4. Execute todas as células.
 
+## Conferência dos totais (Power BI x SQL)
+
+O notebook `notebooks/00_conferencia_totais_pbi_sql.ipynb` calcula em SQL (DuckDB) os mesmos números das medidas do Power BI, direto nos CSVs. Ele lê os arquivos de uma pasta do Google Drive (`Tech Challenge/dados`) e recria as views em uma célula de preparação. Para reproduzir, ajuste a variável `PASTA` para a pasta onde estão os seus CSVs.
+
+| Medida | Resultado (Power BI e SQL) |
+|---|---|
+| Receita de produtos | R$ 13.591.643,70 |
+| Frete total | R$ 2.251.909,54 |
+| Receita (produtos + frete) | R$ 15.843.553,24 |
+| Pedidos (com itens) | 98.666 |
+| Ticket médio | R$ 160,58 |
+| Nota média | 4,09 |
+
+Os tipos de coluna, as relações e as medidas do modelo estão em [`powerbi/README.md`](powerbi/README.md).
+
 ## Estrutura do repositório
 
 ```
-├── notebooks/   Notebooks de exploração e análise (Python)
-├── sql/         Consultas SQL, uma por arquivo (em construção)
-├── docs/        Escopo, dicionário de dados e regras de limpeza (em construção)
-└── powerbi/     Relatório e imagens das páginas (em construção)
+├── notebooks/   Notebooks de exploração e análise (Python e SQL)
+│   ├── 00_conferencia_totais_pbi_sql.ipynb   Conferência dos totais (Power BI x SQL)
+│   ├── 01_exploracao_base.ipynb              Exploração das 9 tabelas
+│   ├── 02_consultas_sql_duckdb.ipynb         Consultas SQL de aula (DuckDB)
+│   └── 03_logistica_sql.ipynb                Atraso e frete por mês e por estado
+├── sql/         Consultas SQL, uma por arquivo
+├── docs/        Escopo (PDF), dicionário de dados e regras de limpeza (em construção)
+└── powerbi/     Registro do modelo, imagens das páginas e relatório (em construção)
 ```
 
 ## Achados da exploração inicial
@@ -48,12 +67,24 @@ Os CSVs **não estão neste repositório**. Para reproduzir, baixe-os no Kaggle.
 - Categorias: 73 em produtos e 71 na tabela de tradução (2 corrigidas); 1,4% dos itens sem categoria.
 - Recompra: 3,1% dos clientes únicos compraram mais de uma vez (2.997 de 96.096).
 
+## Achados de logística (SQL)
+
+Base: pedidos entregues. Atraso = entrega ao cliente depois da data estimada.
+
+- Por mês: os picos de atraso foram nov/2017 (14,3%), fev/2018 (16,0%) e mar/2018 (21,4%), e a nota média caiu nesses mesmos meses (3,99, 3,88 e 3,81).
+- Por estado: o Nordeste lidera o atraso (AL 23,9%, MA 19,7%, PI 16,0%, CE 15,3%, SE 15,2% e BA 14,0%).
+- Frete: Norte e Nordeste pagam mais frete por pedido (cerca de R$ 30 a R$ 49, contra R$ 17,33 em SP) e o frete pesa mais na receita (16% a 22%, contra 12,2% em SP).
+- RJ é uma exceção: 13,5% de atraso com 12.350 pedidos e frete parecido com o de SP, MG e DF. A hipótese de último trecho da entrega e segurança na região ainda não foi testada.
+- Estados com poucos pedidos (RR, AP, AC e AM) têm base pequena e exigem cautela.
+
 ## Decisões e regras de limpeza
 
 - Cliente = `customer_unique_id` (o `customer_id` muda a cada pedido).
 - Janela de análise sugerida: jan/2017 a ago/2018 (a confirmar).
 - Análises de prazo usam apenas pedidos entregues com data de entrega.
 - Itens sem categoria são mantidos e rotulados como "sem categoria".
+- No Power BI, a tradução das categorias está ligada a `products` por relação. As 2 categorias sem tradução, corrigidas no Python, ainda não foram corrigidas no modelo.
+- Receita = preço dos produtos + frete. Pedidos = pedidos com ao menos um item (98.666; os outros 775 de `orders` não têm item).
 
 ## Ferramentas
 
